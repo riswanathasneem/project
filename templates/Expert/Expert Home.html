@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Dashboard - Sidebar</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex; /* Sidebar and Content side-by-side */
+    }
+
+    /* Fixed Sidebar */
+    .sidebar {
+      width: 280px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 20px;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      color: #ffcc00;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar nav a {
+      text-decoration: none;
+      color: #e0e0e0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar nav a i {
+      width: 20px;
+      color: #ffcc00;
+    }
+
+    .sidebar nav a:hover {
+      background: rgba(255, 204, 0, 0.15);
+      color: #ffcc00;
+      transform: translateX(5px);
+    }
+
+    .sidebar nav a.active {
+      background: rgba(255, 204, 0, 0.2);
+      color: #ffcc00;
+      border-left: 4px solid #ffcc00;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 280px; /* Same as sidebar width */
+      flex-grow: 1;
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.5); /* Overlay effect */
+      padding: 40px 60px;
+    }
+
+    .welcome-header {
+      margin-bottom: 40px;
+    }
+
+    .welcome-header h1 {
+      font-size: 36px;
+      color: #ffcc00;
+      margin-bottom: 10px;
+      text-shadow: 0px 0px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    .welcome-header p {
+      color: #f0f0f0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* Dashboard Cards Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 204, 0, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .card h3 {
+      color: #ffcc00;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #ddd;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card .btn-open {
+      text-decoration: none;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .card .btn-open:hover {
+      background: white;
+      transform: scale(1.05);
+    }
+
+    /* Logout at Bottom of Sidebar */
+    .logout-box {
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 80px; padding: 20px 10px; }
+      .sidebar h2, .sidebar nav a span { display: none; }
+      .main-content { margin-left: 80px; padding: 20px; }
+      .sidebar nav a { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <h2>Expert Hub</h2>
+
+    <nav>
+      <a href="/myapp/expert_view_profile_get/" >
+        <i class="fa-solid fa-user-tie"></i> <span>View Profile</span>
+      </a>
+      <a href="/myapp/expert_view_work_get/">
+        <i class="fa-solid fa-palette"></i> <span>View Work</span>
+      </a>
+      <a href="/myapp/view_auction_get/">
+        <i class="fa-solid fa-gavel"></i> <span>View Auction</span>
+      </a>
+      <a href="/myapp/expert_view_class_schedule_get/">
+        <i class="fa-solid fa-calendar-days"></i> <span>View Schedule</span>
+      </a>
+      <a href="/myapp/expert_view_work_request_get">
+        <i class="fa-solid fa-file-signature"></i> <span>Work Requests</span>
+      </a>
+      <a href="/myapp/expert_view_class_request_get">
+        <i class="fa-solid fa-chalkboard-user"></i> <span>Class Requests</span>
+      </a>
+      <a href="/myapp/expert_view_feedback_get">
+        <i class="fa-solid fa-comment-dots"></i> <span>Feedback</span>
+      </a>
+    </nav>
+
+    <div class="logout-box">
+      <nav>
+        <a href="/myapp/login_get/" style="color: #ff4444;">
+          <i class="fa-solid fa-right-from-bracket" style="color: #ff4444;"></i> <span>Logout</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="welcome-header">
+      <h1>Expert Dashboard</h1>
+      <p>Welcome back! Here is a quick overview of your professional activity.</p>
+    </header>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>Active Work</h3>
+        <p>You have 3 ongoing style-transfer projects. Check progress and updates.</p>
+        <a href="/myapp/expert_view_work_get/" class="btn-open">Manage Work</a>
+      </div><div class="dashboard-grid">
+      <div class="card">
+        <h3>Aution</h3>
+        <p>You have 3 ongoing style-transfer projects. Check progress and updates.</p>
+        <a href="/myapp/view_auction_get/" class="btn-open">Manage Work</a>
+      </div>
+
+      <div class="card">
+        <h3>Recent Bids</h3>
+        <p>2 of your recent bids are pending approval. View auction status.</p>
+        <a href="/myapp/expert_view_biding_get" class="btn-open">View Bids</a>
+      </div>
+
+      <div class="card">
+        <h3>New Requests</h3>
+        <p>There are 5 new work requests waiting for your review.</p>
+        <a href="/myapp/expert_view_work_request_get/" class="btn-open">Review Requests</a>
+      </div>
+    </div>
+    </div>
+  </main>
+
+</body>
+</html>

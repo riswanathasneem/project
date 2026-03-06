@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Auction - AI Art Generation</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Side Bar Style */
+    .sidebar {
+      width: 280px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 20px;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      color: #ffcc00;
+      font-size: 22px;
+      margin-bottom: 40px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .sidebar nav a {
+      text-decoration: none;
+      color: #e0e0e0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.3s;
+    }
+
+    .sidebar nav a i {
+      width: 20px;
+      color: #ffcc00;
+    }
+
+    .sidebar nav a:hover {
+      background: rgba(255, 204, 0, 0.15);
+      color: #ffcc00;
+    }
+
+    .sidebar nav a.active {
+      background: rgba(255, 204, 0, 0.2);
+      color: #ffcc00;
+      border-left: 4px solid #ffcc00;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 280px;
+      flex-grow: 1;
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px 60px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      color: #ffcc00;
+      margin-bottom: 30px;
+      text-shadow: 0px 0px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    /* Form Layout */
+    .auction-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Left: Image Upload Preview */
+    .upload-section {
+      text-align: center;
+    }
+
+    .image-preview-box {
+      width: 100%;
+      height: 350px;
+      background: rgba(0,0,0,0.4);
+      border: 2px dashed rgba(255, 204, 0, 0.3);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .image-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .upload-label {
+      background: #ffcc00;
+      color: black;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .upload-label:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* Right: Form Details */
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ffcc00;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 14px 18px;
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #ffcc00;
+      box-shadow: 0px 0px 10px rgba(255, 204, 0, 0.2);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      color: black;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.4s;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: white;
+      transform: translateY(-4px);
+      box-shadow: 0px 8px 20px rgba(255, 204, 0, 0.4);
+    }
+
+    @media (max-width: 900px) {
+      .auction-card { grid-template-columns: 1fr; }
+      .sidebar { width: 80px; padding: 20px 10px; }
+      .sidebar h2, .sidebar span { display: none; }
+      .main-content { margin-left: 80px; padding: 20px; }
+      .sidebar nav a { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <h2>Expert Hub</h2>
+    <nav>
+      <a href="/myapp/expert_home/"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+      <a href="/myapp/expert_view_profile_get/"><i class="fa-solid fa-user"></i> <span>Profile</span></a>
+      <a href="/myapp/add_auction_post/" class="active"><i class="fa-solid fa-gavel"></i> <span>Start Auction</span></a>
+      <a href="/myapp/expert_add_work_get"><i class="fa-solid fa-palette"></i> <span>My Works</span></a>
+      <a href="/myapp/logout/"><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Create New Auction</h1>
+
+    <form action="/myapp/add_auction_post/" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="auction-card">
+
+        <div class="upload-section">
+          <label style="color: #ffcc00; font-size: 13px; font-weight: bold; display: block; margin-bottom: 15px; text-transform: uppercase;">Painting File</label>
+
+          <div class="image-preview-box" id="previewContainer">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 50px; color: rgba(255,255,255,0.2);" id="placeholderIcon"></i>
+            <img id="imagePreview" src="{{ data.photo.url }}" alt="Painting Preview">
+          </div>
+
+          <input type="file" name="painting" id="paintingInput" hidden required onchange="previewImage(event)">
+          <label for="paintingInput" class="upload-label">
+            <i class="fa-solid fa-file-image"></i> Select Painting
+          </label>
+          <p style="font-size: 11px; color: #888; margin-top: 15px;">Required format: High-res JPG, PNG, or WEBP</p>
+        </div>
+
+        <div class="details-section">
+
+          <div class="form-group">
+            <label>Artwork Description</label>
+            <textarea name="details" placeholder="Describe the artistic style, AI models used, or the inspiration behind this piece..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Starting Bid / Base Price (₹)</label>
+            <input type="number" name="base_price" placeholder="Enter amount in Rupees" required min="1">
+          </div>
+
+          <div class="form-group">
+            <label>Auction End Date & Time</label>
+            <input type="date" name="ending_date" required>
+          </div>
+
+          <button type="submit" class="submit-btn">Publish Auction</button>
+        </div>
+
+      </div>
+    </form>
+  </main>
+
+  <script>
+    function previewImage(event) {
+      const reader = new FileReader();
+      const imageField = document.getElementById("imagePreview");
+      const icon = document.getElementById("placeholderIcon");
+
+      reader.onload = function(){
+        if(reader.readyState === 2){
+          imageField.src = reader.result;
+          imageField.style.display = "block";
+          icon.style.display = "none";
+        }
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  </script>
+
+</body>
+</html>

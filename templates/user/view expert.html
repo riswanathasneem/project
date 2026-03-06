@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Directory - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-gold: #ffcc00;
+      --accent-green: #00ff7f;
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --sidebar-blur: rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                  url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* --- Sidebar --- */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: var(--sidebar-blur);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--glass-border);
+      position: fixed;
+      padding: 40px 20px;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      color: var(--primary-gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* --- Main Content --- */
+    .main-content {
+      margin-left: 260px;
+      flex-grow: 1;
+      padding: 50px 60px;
+    }
+
+    .header-section {
+      margin-bottom: 50px;
+    }
+
+    .header-section h1 {
+      font-size: 36px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .header-section h1 span {
+      color: var(--primary-gold);
+    }
+
+    /* --- Expert Grid & Cards --- */
+    .expert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .expert-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 35px 25px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .expert-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--primary-gold);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .profile-img-container {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 3px solid var(--primary-gold);
+      padding: 5px;
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+    }
+
+    .profile-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .expert-name {
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .expert-exp {
+      font-size: 12px;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 25px;
+      display: block;
+    }
+
+    /* --- Info Rows --- */
+    .info-container {
+      margin-bottom: 25px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #ccc;
+      margin-bottom: 8px;
+      padding: 10px 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .info-row i {
+      color: var(--primary-gold);
+      width: 18px;
+    }
+
+    /* --- Action Buttons --- */
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-view-work {
+      background: var(--primary-gold);
+      color: #000;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-view-work:hover {
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(255, 204, 0, 0.3);
+      transform: scale(1.02);
+    }
+
+    .btn-send-request {
+      background: transparent;
+      color: var(--primary-gold);
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 15px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--primary-gold);
+      transition: all 0.3s ease;
+    }
+
+    .btn-send-request:hover {
+      background: rgba(255, 204, 0, 0.1);
+      color: #fff;
+      border-color: #fff;
+    }
+
+    /* --- Mobile Responsiveness --- */
+    @media (max-width: 900px) {
+      .sidebar { width: 80px; padding: 30px 10px; }
+      .sidebar h2 { display: none; }
+      .main-content { margin-left: 80px; padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+     <h2>Expert Hub</h2>
+  </aside>
+
+  <main class="main-content">
+    <header class="header-section">
+      <h1>Our <span>Experts</span></h1>
+      <p style="color: #aaa;">Discover top-tier professionals and collaborate on your projects.</p>
+    </header>
+
+    <div class="expert-grid">
+      {% for i in data %}
+      <div class="expert-card">
+        <div class="profile-img-container">
+          <img src="{{ i.photo.url }}" alt="{{ i.name }}" onerror="this.src='https://ui-avatars.com/api/?name={{ i.name }}&background=222&color=ffcc00'">
+        </div>
+
+        <div class="expert-name">{{ i.name }}</div>
+        <span class="expert-exp"><i class="fa-solid fa-award"></i> {{ i.Experience }} Exp</span>
+
+        <div class="info-container">
+          <div class="info-row">
+            <i class="fa-solid fa-envelope"></i> <span>{{ i.email }}</span>
+          </div>
+          <div class="info-row">
+            <i class="fa-solid fa-phone"></i> <span>{{ i.phoneno }}</span>
+          </div>
+          <div class="info-row">
+            <i class="fa-solid fa-cake-candles"></i> <span>{{ i.Dob }}</span>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <a href="/myapp/user_view_work_get/{{ i.id }}" class="btn-view-work">
+            <i class="fa-solid fa-briefcase"></i> View Work
+          </a>
+          <a href="/myapp/send_work_request/{{ i.id }}" class="btn-send-request">
+            <i class="fa-solid fa-paper-plane"></i> Send Request
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+
+</body>
+</html>

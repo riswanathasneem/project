@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Management - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 280px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 20px;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      color: #ffcc00;
+      font-size: 22px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .sidebar nav a {
+      text-decoration: none;
+      color: #e0e0e0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar nav a:hover {
+      background: rgba(255, 204, 0, 0.15);
+      color: #ffcc00;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 280px;
+      flex-grow: 1;
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px 60px;
+    }
+
+    .header-section h1 {
+      font-size: 32px;
+      color: #ffcc00;
+      text-shadow: 0px 0px 15px rgba(255, 204, 0, 0.3);
+      margin-bottom: 10px;
+    }
+
+    /* Grid & Cards */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .data-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 24px;
+      color: white;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .data-card:hover {
+      border-color: #ffcc00;
+      transform: translateY(-5px);
+    }
+
+    .photo-box {
+      width: 100%;
+      height: 180px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .label { color: #ffcc00; font-weight: bold; text-transform: uppercase; font-size: 11px; }
+
+    .info-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+
+    /* Dynamic Status Badges */
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 12px;
+      text-transform: uppercase;
+      border: 1px solid;
+    }
+
+    .status-pending { background: rgba(255, 204, 0, 0.1); color: #ffcc00; border-color: #ffcc00; }
+    .status-accepted { background: rgba(40, 167, 69, 0.1); color: #28a745; border-color: #28a745; }
+    .status-rejected { background: rgba(220, 53, 69, 0.1); color: #dc3545; border-color: #dc3545; }
+
+    .price-tag { font-size: 20px; color: #fff; font-weight: bold; }
+
+    /* Footer Buttons */
+    .action-footer { margin-top: 20px; display: flex; gap: 10px; }
+
+    .btn {
+      flex: 1; padding: 10px; border-radius: 12px; text-decoration: none;
+      font-size: 13px; font-weight: 700; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s;
+    }
+
+    .btn-accept { background: linear-gradient(90deg, #ffcc00, #ff9900); color: black; border: none; }
+    .btn-reject { background: rgba(255, 255, 255, 0.1); color: #ff4444; border: 1px solid rgba(255, 68, 68, 0.3); }
+
+    .processed-msg {
+      text-align: center; width: 100%; font-size: 13px; padding: 10px;
+      border-radius: 10px; background: rgba(255,255,255,0.05);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 80px; }
+      .sidebar h2, .sidebar span { display: none; }
+      .main-content { margin-left: 80px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>Expert Hub</h2>
+    <nav>
+      <a href="/myapp/user_home_get/"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="header-section">
+      <h1>Work Management</h1>
+      <p style="color: #ddd;">Review and update the status of incoming work requests.</p>
+    </header>
+
+    <div class="data-grid">
+      {% for i in data %}
+      <div class="data-card">
+        <div class="photo-box">
+          <img src="{{ i.photo.url }}" alt="Work Photo" onerror="this.src='https://via.placeholder.com/300x180?text=No+Image'">
+        </div>
+
+        <div class="info-row">
+          <span class="label">User</span>
+          <span>{{ i.USER.name }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Expert</span>
+          <span>{{ i.EXPERT.name }}</span>
+        </div>
+
+        <div style="margin: 15px 0; flex-grow: 1;">
+          <span class="label">Details</span>
+          <p style="font-size: 13px; color: #ccc; margin-top: 5px; line-height: 1.4;">{{ i.details }}</p>
+        </div>
+
+        <div class="info-row" style="align-items: center; margin-top: auto;">
+          <span class="price-tag">₹{{ i.price }}</span>
+
+          <span class="status-badge
+            {% if i.ststus == 'pending' %}status-pending
+            {% elif i.ststus == 'accepted' %}status-accepted
+            {% elif i.ststus == 'rejected' %}status-rejected
+            {% else %}status-pending{% endif %}">
+            {{ i.ststus }}
+          </span>
+        </div>
+
+        <div class="action-footer">
+          {% if i.ststus == 'pending' %}
+            <a href="/myapp/accept_work/{{ i.id }}" class="btn btn-accept">
+              <i class="fa-solid fa-check"></i> Accept
+            </a>
+            <a href="/myapp/reject_work/{{ i.id }}" class="btn btn-reject">
+              <i class="fa-solid fa-xmark"></i> Reject
+            </a>
+          {% elif i.ststus == 'accepted' %}
+            <div class="processed-msg" style="color: #28a745; border: 1px solid rgba(40,167,69,0.3);">
+              <i class="fa-solid fa-circle-check"></i> Request Accepted
+            </div>
+          {% elif i.ststus == 'rejected' %}
+            <div class="processed-msg" style="color: #dc3545; border: 1px solid rgba(220,53,69,0.3);">
+              <i class="fa-solid fa-circle-xmark"></i> Request Rejected
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div style="grid-column: 1/-1; text-align: center; color: #888; padding-top: 100px;">
+        <i class="fa-solid fa-folder-open" style="font-size: 48px; margin-bottom: 20px;"></i>
+        <p>No work requests found.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+
+</body>
+</html>

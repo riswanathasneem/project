@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Work - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .upload-card {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 25px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .upload-card h2 {
+      color: #ffcc00;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .upload-card p {
+      color: #aaa;
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      color: #ffcc00;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 15px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    /* File input specific styling */
+    .input-group input[type="file"] {
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .input-group textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #ffcc00;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+      background: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 204, 0, 0.3);
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #888;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .back-btn:hover { color: #ffcc00; }
+  </style>
+</head>
+<body>
+
+  <div class="upload-card">
+    <h2><i class="fa-solid fa-cloud-arrow-up"></i> Post Work</h2>
+    <p>Upload your latest creation to the gallery.</p>
+
+    <form action="/myapp/send_work_request_post/" method="POST" enctype="multipart/form-data">
+      <div class="input-group">
+        <label><i class="fa-solid fa-image"></i> Select Image</label>
+        <input type="file" name="image" required>
+      </div>
+
+      <div class="input-group">
+        <label><i class="fa-solid fa-file-lines"></i> Description / Details</label>
+        <textarea name="details" placeholder="Tell us more about this work..."></textarea>
+      </div>
+
+      <div class="input-group">
+        <label><i class="fa-solid fa-tag"></i> Asking Price ($)</label>
+        <input type="number" name="price" placeholder="0.00" step="0.01">
+      </div>
+
+      <button type="submit" class="btn-submit">
+        <i class="fa-solid fa-paper-plane"></i> Post Work
+      </button>
+    </form>
+
+    <a href="javascript:history.back()" class="back-btn">Cancel and Go Back</a>
+  </div>
+
+</body>
+</html>

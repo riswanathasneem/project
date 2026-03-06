@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Driven Art - User Management</title>
+
+  <style>
+    /* Global Styles from Home Page */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.65);
+      padding-bottom: 40px;
+    }
+
+    /* Navigation Header */
+    header {
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffcc00;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      margin-left: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 204, 0, 0.2);
+      color: #ffcc00;
+    }
+
+    /* Content Area */
+    .container {
+      padding: 50px 60px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .page-title h1 {
+      font-size: 38px;
+      color: #ffcc00;
+      text-shadow: 0px 0px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    /* Glassmorphic Table Container */
+    .table-container {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.5);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 15px;
+      color: #ffcc00;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      border-bottom: 2px solid rgba(255, 204, 0, 0.4);
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+      color: #f0f0f0;
+      vertical-align: middle;
+    }
+
+    /* Profile Image Style */
+    .user-img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+      border: 2px solid #ffcc00;
+      object-fit: cover;
+    }
+
+    .contact-info {
+      font-size: 13px;
+      color: #ccc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+
+    <header>
+      <h2>AI Art Generator</h2>
+      <nav>
+        <a href="/myapp/home_get/">Home</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="page-title">
+        <h1>Registered Users</h1>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Contact Details</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td style="font-weight: bold; color: #ffcc00;">{{ i.name }}</td>
+
+              <td>
+                <div>{{ i.phoneno }}</div>
+                <div class="contact-info">{{ i.email }}</div>
+              </td>
+              <td style="max-width: 300px;">{{ i.place }}<br>{{ i.post }}<br>{{ i.pin }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 AI Driven Art Generation System
+    </footer>
+
+  </div>
+</body>
+</html>

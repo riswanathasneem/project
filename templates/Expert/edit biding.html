@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e0f7ff, #dfffe8);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        table {
+            background: white;
+            width: 450px;
+            padding: 25px;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        td {
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            height: 45px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            padding: 8px;
+            resize: none;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #00c897;
+            box-shadow: 0px 0px 6px rgba(0,200,151,0.5);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            background: #00c897;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #009970;
+        }
+
+        tr:nth-child(even) {
+            background: #f3fffb;
+        }
+    </style>
+
+</head>
+<body>
+
+<table border="3px">
+    <tr>
+        <td>work</td>
+        <td><textarea name="work"></textarea></td>
+    </tr>
+
+    <tr>
+        <td>details</td>
+        <td><textarea name="details"></textarea></td>
+    </tr>
+
+    </tr><td>date</td>
+        <td><textarea name="date"></textarea></td>
+</tr>
+
+    </tr><td>art style</td>
+        <td><textarea name="art style"></textarea></td>
+</tr>
+
+    <tr>
+        <td colspan="2"><input type="submit" value="Update"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

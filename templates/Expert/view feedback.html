@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #fff7d6, #e6f7ff);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        table {
+            width: 90%;
+            max-width: 950px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        tr:first-child {
+            background: #f39c12;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background: #fff9e8;
+        }
+
+        tr:hover {
+            background: #ffe8b3;
+            transition: 0.3s;
+        }
+    </style>
+
+</head>
+<body>
+
+<table border="3px">
+    <tr>
+        <td>user</td>
+        <td>feedback</td>
+        <td>rating</td>
+        <td>date</td>
+    </tr>
+
+    {% for i in data %}
+        <tr>
+            <td>{{ i.USER }}</td>
+            <td>{{ i.feedback }}</td>
+            <td>{{ i.rating }}</td>
+            <td>{{ i.date }}</td>
+        </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

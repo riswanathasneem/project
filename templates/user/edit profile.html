@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .edit-card {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 25px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .edit-card h2 {
+      color: #ffcc00;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    /* Grid Layout for Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group label {
+      color: #ffcc00;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-left: 5px;
+    }
+
+    .input-group input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 15px;
+      border-radius: 10px;
+      color: white;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #ffcc00;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Custom File Input */
+    input[type="file"] {
+      padding: 8px;
+      font-size: 13px;
+    }
+
+    .btn-update {
+      grid-column: span 2;
+      margin-top: 20px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    .btn-update:hover {
+      background: white;
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-btn:hover { color: #ffcc00; }
+
+    /* Responsive for Small Screens */
+    @media (max-width: 500px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: span 1; }
+      .btn-update { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edit-card">
+    <h2><i class="fa-solid fa-user-pen"></i> Edit Profile</h2>
+
+    <form action="/myapp/edit_profile_post/" method="post" enctype="multipart/form-data">
+      <div class="form-grid">
+
+        <div class="input-group full-width">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group full-width">
+          <label>Profile Image</label>
+          <input type="file" name="image">
+        </div>
+
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="number" name="phone" placeholder="Phone number">
+        </div>
+
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="Email">
+        </div>
+
+        <div class="input-group">
+          <label>Place</label>
+          <input type="text" name="place" placeholder="City/Town">
+        </div>
+
+        <div class="input-group">
+          <label>Post Office</label>
+          <input type="text" name="post" placeholder="Post Office">
+        </div>
+
+        <div class="input-group full-width">
+          <label>Pincode</label>
+          <input type="number" name="pin" placeholder="Enter 6-digit pin">
+        </div>
+
+        <button type="submit" class="btn-update">Update Profile</button>
+
+      </div>
+    </form>
+
+    <a href="javascript:history.back()" class="back-btn">Cancel and Go Back</a>
+  </div>
+
+</body>
+</html>

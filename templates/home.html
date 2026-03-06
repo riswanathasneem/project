@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Driven Art Generation - Dashboard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      padding-bottom: 40px;
+    }
+
+    header {
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffcc00;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      margin-left: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 204, 0, 0.2);
+      color: #ffcc00;
+    }
+
+    .hero {
+      padding: 70px 60px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #ffcc00;
+      text-shadow: 0px 0px 20px rgba(255, 204, 0, 0.4);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #eaeaea;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .dashboard {
+      padding: 40px 70px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(14px);
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.6);
+      transition: 0.35s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 204, 0, 0.15),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: 0.5s;
+    }
+
+    .card:hover::before {
+      left: 60%;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border: 1px solid rgba(255, 204, 0, 0.6);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #ffcc00;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 18px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .card a:hover {
+      background: white;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+
+    <header>
+      <h2>AI Art Generator</h2>
+      <nav>
+        <a href="/myapp/home_get/">Home</a>
+        <a href="settings.html">Settings</a>
+        <a href="/myapp/login_get/">Logout</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Admin Dashboard</h1>
+      <p>
+      </p>
+    </section>
+
+    <section class="dashboard">
+
+      <!-- Expert -->
+      <div class="card">
+        <h3>Expert</h3>
+        <p>Manage expert registration, details and expert activities.</p>
+        <a href="/myapp/verify_expert_get/">Open</a>
+      </div>
+
+      <!-- User -->
+      <div class="card">
+        <h3>User</h3>
+        <p>Manage user accounts, login details and user information.</p>
+        <a href="/myapp/view_user_get/">Open</a>
+      </div>
+
+      <!-- Auction Details -->
+      <div class="card">
+        <h3>Auction Details</h3>
+        <p>View auction history, bids, artwork listings and auction status.</p>
+        <a href="/myapp/view_auction_details_get/">Open</a>
+      </div>
+
+      <!-- Feedback -->
+      <div class="card">
+        <h3>Feedback</h3>
+        <p>Check feedback given by users about the system and experts.</p>
+        <a href="/myapp/view_feedback_get/">Open</a>
+      </div>
+
+      <!-- Complaint -->
+      <div class="card">
+        <h3>Complaint</h3>
+        <p>View complaints raised by users and handle complaint resolution.</p>
+        <a href="/myapp/view_complaint_get/">Open</a>
+      </div>
+
+      <!-- Work -->
+      <div class="card">
+        <h3>Work</h3>
+        <p>Monitor expert work updates, artwork progress and assigned tasks.</p>
+        <a href="/myapp/view_work_get/">Open</a>
+      </div>
+
+      <!-- Block Expert -->
+
+      <!-- Unblock Expert -->
+
+
+    </section>
+
+    <footer>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Schedule - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gold: #ffcc00;
+      --accent-glow: rgba(255, 204, 0, 0.4);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --sidebar-bg: rgba(10, 10, 10, 0.8);
+      --text-main: #f0f0f0;
+      --text-dim: #b0b0b0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* --- Sidebar Navigation --- */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--glass-border);
+      position: fixed;
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .brand {
+      padding: 0 30px 40px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-gold);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links {
+      list-style: none;
+      flex-grow: 1;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: var(--text-dim);
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-links li a:hover, .nav-links li.active a {
+      color: var(--primary-gold);
+      background: rgba(255, 204, 0, 0.05);
+      border-left-color: var(--primary-gold);
+    }
+
+    /* --- Main Content Area --- */
+    .main-content {
+      margin-left: 260px;
+      flex-grow: 1;
+      padding: 50px 60px;
+      max-width: 1400px;
+    }
+
+    .header-section {
+      margin-bottom: 40px;
+    }
+
+    .header-section h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .header-section h1 span {
+      color: var(--primary-gold);
+    }
+
+    .header-section p {
+      color: var(--text-dim);
+      font-size: 16px;
+    }
+
+    /* --- Table Styling --- */
+    .schedule-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary-gold);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    td {
+      padding: 22px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 15px;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* --- Custom Elements --- */
+    .date-col {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .time-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.05);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+    }
+
+    .location-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .location-icon {
+      color: var(--primary-gold);
+      font-size: 14px;
+    }
+
+    .status-badge {
+      background: rgba(0, 255, 136, 0.1);
+      color: #00ff88;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* --- Responsiveness --- */
+    @media (max-width: 1024px) {
+      .sidebar { width: 80px; }
+      .sidebar .brand span, .sidebar .nav-links span { display: none; }
+      .main-content { margin-left: 80px; padding: 30px; }
+      .brand { padding: 0 0 40px 0; justify-content: center; }
+      .nav-links li a { justify-content: center; padding: 20px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <i class="fa-solid fa-gavel"></i> <span>EXPERT HUB</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/myapp/user_home_get/"><i class="fa-solid fa-chart-line"></i> <span>Dashboard</span></a></li>
+{#      <li class="active"><a href="#"><i class="fa-solid fa-calendar-alt"></i> <span>Schedule</span></a></li>#}
+{#      <li><a href="#"><i class="fa-solid fa-box"></i> <span>Inventory</span></a></li>#}
+{#      <li><a href="#"><i class="fa-solid fa-users"></i> <span>Bidders</span></a></li>#}
+{#      <li><a href="#"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>#}
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="header-section">
+      <h1>Auction <span>Schedule</span></h1>
+      <p>Real-time overview of upcoming bidding events and venues.</p>
+    </header>
+
+    <div class="schedule-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Bidding Window</th>
+            <th>Location</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td class="date-col">
+              <i class="fa-regular fa-calendar-check" style="margin-right: 8px; color: var(--primary-gold);"></i>
+              {{ i.date }}
+            </td>
+            <td>
+              <div class="time-slot">
+                <span>{{ i.from_time }}</span>
+                <i class="fa-solid fa-arrow-right-long" style="font-size: 10px; opacity: 0.5;"></i>
+                <span>{{ i.To_time }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="location-box">
+                <i class="fa-solid fa-location-dot location-icon"></i>
+                <span class="location-text">{{ i.location }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="status-badge">Confirmed</span>
+            </td>
+          </tr>
+          {% endfor %}
+
+          {% if not data %}
+
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #f0fff4, #e6f0ff);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        table {
+            width: 90%;
+            max-width: 1000px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        tr:first-child {
+            background: #00b894;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background: #f2fff8;
+        }
+
+        tr:hover {
+            background: #d6fff0;
+            transition: 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+        }
+
+        a[href*="accept"] {
+            background: #28a745;
+        }
+
+        a[href*="reject"] {
+            background: #dc3545;
+        }
+
+        a:hover {
+            opacity: 0.85;
+        }
+    </style>
+
+</head>
+<body>
+
+<table border="3px">
+    <tr>
+        <td>user</td>
+        <td>request</td>
+        <td>status</td>
+        <td>date</td>
+        <td>action</td>
+    </tr>
+
+    {% for i in data %}
+        <tr>
+            <td>{{ i.USER }}</td>
+            <td>{{ i.request }}</td>
+            <td>{{ i.status }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.action }}</td>
+            <td><a href="">accept</a></td>
+            <td><a href="">reject</a></td>
+        </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

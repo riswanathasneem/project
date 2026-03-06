@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Class Schedule</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e0d7ff, #d6fff7);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #4834d4;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 15px 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* Styling all input types for consistency and visibility */
+        input[type="date"],
+        input[type="time"],
+        input[type="text"] {
+            width: 100%;
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 0 12px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            background-color: #f9f9ff;
+            box-sizing: border-box; /* Crucial for visibility */
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #6c5ce7;
+            background-color: #fff;
+            box-shadow: 0px 0px 8px rgba(108,92,231,0.3);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            background: #6c5ce7;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s;
+        }
+
+        input[type="submit"]:hover {
+            background: #4834d4;
+        }
+
+        input[type="submit"]:active {
+            transform: scale(0.98);
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafaff;
+        }
+
+        .label-cell {
+            width: 35%;
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Edit Schedule</h2>
+    <form action="/myapp/expert_edit_class_schedule_post/" method="post">
+        {% csrf_token %} <table>
+            <tr>
+                <td class="label-cell">Date</td>
+                <td><input type="date" name="date" value="{{ data.date|date:'Y-m-d' }}"></td>
+            </tr>
+
+            <tr>
+                <td class="label-cell">From Time</td>
+                <td><input type="time" name="from_time" value="{{ data.from_time|time:'H:i' }}"></td>
+            </tr>
+
+            <tr>
+                <td class="label-cell">To Time</td>
+                <td><input type="time" name="to_time" value="{{ data.To_time|time:'H:i' }}"></td>
+            </tr>
+
+            <tr>
+                <td class="label-cell">Location</td>
+                <td><input type="text" name="location" value="{{ data.location }}"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <input type="submit" value="UPDATE SCHEDULE">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Driven Art - Send Reply</title>
+
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .overlay {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation Header */
+    header {
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    header h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffcc00;
+      letter-spacing: 1px;
+    }
+
+    /* Form Container Card */
+    .form-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .reply-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .reply-card h1 {
+      color: #ffcc00;
+      font-size: 24px;
+      margin-bottom: 25px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #ffcc00;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 15px;
+      color: white;
+      font-size: 15px;
+      resize: none;
+      transition: 0.3s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #ffcc00;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    input[type="submit"]:hover {
+      background: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 204, 0, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+
+    <header>
+      <h2>AI Art Generator</h2>
+    </header>
+
+    <div class="form-wrapper">
+      <div class="reply-card">
+        <h1>Send Reply</h1>
+
+        <form method="post" action="">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="reply">Admin Response</label>
+            <textarea name="reply" id="reply" placeholder="Type your response here..."></textarea>
+          </div>
+
+          <input type="submit" value="Send Message">
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 AI Driven Art Generation System
+    </footer>
+  </div>
+</body>
+</html>

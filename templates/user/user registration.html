@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .reg-card {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 30px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .reg-card h2 {
+      color: #ffcc00;
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .reg-card p {
+      color: #ccc;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    /* Form Grid Layout */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group label {
+      color: #ffcc00;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-left: 5px;
+    }
+
+    .input-group input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 15px;
+      border-radius: 12px;
+      color: white;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .input-group input:focus {
+      border-color: #ffcc00;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+    }
+
+    /* Section Divider for Login Info */
+    .section-title {
+      grid-column: span 2;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 10px 0;
+      padding-bottom: 5px;
+      color: #ffcc00;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .btn-register {
+      grid-column: span 2;
+      margin-top: 20px;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    .btn-register:hover {
+      background: #fff;
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+    }
+
+    .login-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .login-link b { color: #ffcc00; }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: span 1; }
+      .section-title { grid-column: span 1; }
+      .btn-register { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reg-card">
+    <h2>Join the Hub</h2>
+    <p>Create your account to connect with top experts.</p>
+
+    <form action="/myapp/user_registration_post/" method="post" enctype="multipart/form-data">
+      <div class="form-grid">
+
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="John Doe" required>
+        </div>
+
+        <div class="input-group">
+          <label>Profile Image</label>
+          <input type="file" name="image" required>
+        </div>
+
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="number" name="phone" placeholder="9876543210">
+        </div>
+
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="john@example.com" required>
+        </div>
+
+        <div class="input-group">
+          <label>Place</label>
+          <input type="text" name="place" placeholder="City">
+        </div>
+
+        <div class="input-group">
+          <label>Post</label>
+          <input type="text" name="post" placeholder="Post Office">
+        </div>
+
+        <div class="input-group full-width">
+          <label>Pincode</label>
+          <input type="number" name="pin" placeholder="6-digit pin">
+        </div>
+
+        <div class="section-title">Login Credentials</div>
+
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="choose_username" required>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-register">Create Account</button>
+      </div>
+    </form>
+
+    <a href="/myapp/login_get/" class="login-link">Already have an account? <b>Login here</b></a>
+  </div>
+
+</body>
+</html>

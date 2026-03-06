@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Hub - Artwork List</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Fixed Sidebar (Same as Dashboard) */
+    .sidebar {
+      width: 280px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 20px;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      color: #ffcc00;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar nav a {
+      text-decoration: none;
+      color: #e0e0e0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar nav a i {
+      width: 20px;
+      color: #ffcc00;
+    }
+
+    .sidebar nav a:hover, .sidebar nav a.active {
+      background: rgba(255, 204, 0, 0.15);
+      color: #ffcc00;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 280px;
+      flex-grow: 1;
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px 60px;
+    }
+
+    .welcome-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .welcome-header h1 {
+      font-size: 32px;
+      color: #ffcc00;
+      text-shadow: 0px 0px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    /* Add New Button Styled like Dashboard Buttons */
+    .add-btn a {
+      text-decoration: none;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-btn a:hover {
+      background: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+    }
+
+    /* Premium Table Styling */
+    .table-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #ddd;
+    }
+
+    th {
+      text-align: left;
+      padding: 18px;
+      color: #ffcc00;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid rgba(255, 204, 0, 0.3);
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 15px;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Action Buttons in Table */
+    .action-link {
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .edit-link {
+      color: #28a745;
+      border: 1px solid #28a745;
+      margin-right: 8px;
+    }
+
+    .edit-link:hover {
+      background: #28a745;
+      color: white;
+    }
+
+    .delete-link {
+      color: #ff4444;
+      border: 1px solid #ff4444;
+    }
+
+    .delete-link:hover {
+      background: #ff4444;
+      color: white;
+    }
+
+    /* Logout Section */
+    .logout-box {
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 80px; padding: 20px 10px; }
+      .sidebar h2, .sidebar nav a span { display: none; }
+      .main-content { margin-left: 80px; padding: 20px; }
+      .sidebar nav a { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <h2>Expert Hub</h2>
+    <nav>
+      <a href="/myapp/expert_view_profile_get/"><i class="fa-solid fa-user-tie"></i> <span>View Profile</span></a>
+      <a href="/myapp/expert_view_work_get/" class="active"><i class="fa-solid fa-palette"></i> <span>View Work</span></a>
+      <a href="/myapp/view_auction_get/"><i class="fa-solid fa-gavel"></i> <span>View Auction</span></a>
+      <a href="/myapp/expert_view_class_schedule_get/"><i class="fa-solid fa-calendar-days"></i> <span>View Schedule</span></a>
+      <a href="/myapp/expert_view_work_request_get"><i class="fa-solid fa-file-signature"></i> <span>Work Requests</span></a>
+      <a href="/myapp/expert_view_feedback_get"><i class="fa-solid fa-comment-dots"></i> <span>Feedback</span></a>
+    </nav>
+
+    <div class="logout-box">
+      <nav>
+        <a href="/myapp/login_get/" style="color: #ff4444;">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="welcome-header">
+      <div>
+        <h1>Artwork Management</h1>
+        <p style="color: #bbb; margin-top: 5px;">View and manage your professional art portfolio.</p>
+      </div>
+      <div class="add-btn">
+        <a href="/myapp/expert_add_work_get/"><i class="fa-solid fa-plus"></i> Add New Work</a>
+      </div>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl.No</th>
+            <th>Work Name</th>
+            <th>Date</th>
+            <th>Details</th>
+            <th>Art Style</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td style="color: #ffcc00; font-weight: 500;">{{ i.work }}</td>
+            <td>{{ i.date }}</td>
+            <td style="opacity: 0.8;">{{ i.details }}</td>
+            <td>{{ i.art_style }}</td>
+            <td>
+              <a href="/myapp/expert_edit_work_get/{{ i.id }}" class="action-link edit-link"><i class="fa-solid fa-pen"></i> Edit</a>
+              <a href="/myapp/delete_work/{{ i.id }}" class="action-link delete-link"><i class="fa-solid fa-trash"></i> Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+</body>
+</html>

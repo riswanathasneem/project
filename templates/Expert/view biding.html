@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #fff0d6, #e6f0ff);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        table {
+            width: 90%;
+            max-width: 950px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        tr:first-child {
+            background: #ff7b00;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background: #fff7ec;
+        }
+
+        tr:hover {
+            background: #ffe0c2;
+            transition: 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+        }
+
+        a[href*="edit"] {
+            background: #28a745;
+        }
+
+        a[href*="delete"] {
+            background: #dc3545;
+        }
+
+        a:hover {
+            opacity: 0.85;
+        }
+    </style>
+
+</head>
+<body>
+
+<table border="3px">
+    <tr>
+        <td>slno</td>
+        <td>Auction</td>
+        <td>user</td>
+        <td>amount</td>
+        <td>action</td>
+    </tr>
+
+    {% for i in data %}
+        <tr>
+            <td>{{ i.slno }}</td>
+            <td>{{ i.Auction }}</td>
+            <td>{{ i.USER }}</td>
+            <td>{{ i.amount }}</td>
+            <td>{{ i.action }}</td>
+            <td><a href="">edit</a></td>
+            <td><a href="">delete</a></td>
+        </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

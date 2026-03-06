@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: #f4f6f9;
+        }
+
+        table{
+            width: 90%;
+            margin: 50px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        table tr:first-child{
+            background: #2c3e50;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        table td{
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        table tr:nth-child(even){
+            background: #f9f9f9;
+        }
+
+        table tr:hover{
+            background: #eaf2ff;
+            transition: 0.3s;
+        }
+
+        img{
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #2c3e50;
+        }
+
+        a{
+            text-decoration: none;
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        a:hover{
+            background: #1f6fa8;
+        }
+    </style>
+</head>
+
+<body>
+
+<table border="3px">
+    <tr>
+        <td>name</td>
+        <td>{{ data.name }}</td>
+    </tr>
+<tr>
+        <td>image</td>
+    <td>
+                <img src="{{ data.photo.url }}" alt="profile">
+            </td>
+</tr>
+<tr>
+        <td>gender</td>
+    <td>{{ data.gender }}</td>
+</tr>
+<tr>
+        <td>dob</td>
+    <td>{{ data.Dob }}</td>
+</tr>
+<tr>
+    
+        <td>experience</td>
+    <td>{{ data.Experience }}</td>
+</tr>
+<tr>
+        <td>phone</td>
+    <td>{{ data.phoneno }}</td>
+</tr>
+<tr>
+        <td>email</td>
+    <td>{{ data.email }}</td>
+</tr>
+        
+
+  <tr>
+            
+            <td><a href="">update profile</a></td>
+        </tr>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Status - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar Sidebar Integration */
+    .sidebar {
+      width: 280px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      position: fixed;
+      padding: 30px 20px;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 280px;
+      flex-grow: 1;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px 60px;
+      min-height: 100vh;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .header-flex h1 {
+      color: #ffcc00;
+      font-size: 32px;
+      text-shadow: 0px 0px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    /* Action Button */
+    .btn-add {
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: black;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-add:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* Table Container */
+    .table-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: white;
+    }
+
+    th {
+      text-align: left;
+      color: #ffcc00;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    td {
+      padding: 18px 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .status-pill {
+      background: rgba(255, 204, 0, 0.2);
+      color: #ffcc00;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid rgba(255, 204, 0, 0.3);
+    }
+
+    .amount-text {
+      font-weight: bold;
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 80px; }
+      .main-content { margin-left: 80px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+     <h2 style="color:#ffcc00; text-align:center;">Expert Hub</h2>
+  </aside>
+
+  <main class="main-content">
+    <div class="header-flex">
+      <div>
+        <h1>Auction History</h1>
+        <p style="color: #ccc;">Tracking your bids and auction results.</p>
+      </div>
+      <a href="/myapp/add_new_bid/" class="btn-add">
+        <i class="fa-solid fa-plus"></i> Add New Bid
+      </a>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl.No</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Auction ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td class="amount-text">₹{{ i.amount }}</td>
+            <td>{{ i.date }}</td>
+            <td><span class="status-pill">{{ i.status }}</span></td>
+            <td>#{{ i.auction }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Registration - AI Art Generation</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133")
+        no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.7); /* Slightly darker for form readability */
+      padding-bottom: 60px;
+    }
+
+    header {
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffcc00;
+      letter-spacing: 1px;
+    }
+
+    .form-container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .form-container h1 {
+      font-size: 32px;
+      color: #ffcc00;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0px 0px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Full width for specific rows */
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffcc00;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input,
+    .input-group select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 15px;
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #ffcc00;
+      box-shadow: 0px 0px 10px rgba(255, 204, 0, 0.2);
+    }
+
+    /* File Input Styling */
+    .input-group input[type="file"] {
+      padding: 8px;
+      font-size: 12px;
+    }
+
+    .register-btn {
+      width: 100%;
+      margin-top: 30px;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    .register-btn:hover {
+      background: white;
+      transform: translateY(-3px);
+      box-shadow: 0px 5px 15px rgba(255, 204, 0, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Responsive adjustment */
+    @media (max-width: 650px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .full-width {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+    <header>
+      <h2>AI Art Generator</h2>
+    </header>
+
+    <div class="form-container">
+      <h1>Expert Registration</h1>
+
+      <form action="/myapp/expert_registration_post/" method="POST" enctype="multipart/form-data">
+        <div class="form-grid">
+
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="input-group">
+            <label>Profile Image</label>
+            <input type="file" name="photo" required>
+          </div>
+
+          <div class="input-group">
+            <label>Gender</label>
+            <select name="gender" required>
+              <option value="" disabled selected>Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="others">Others</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Date of Birth</label>
+            <input type="date" name="Dob" required>
+          </div>
+
+          <div class="input-group">
+            <label>Experience (Years)</label>
+            <input type="number" name="Experience" placeholder="Years of experience" required>
+          </div>
+
+          <div class="input-group">
+            <label>Phone No</label>
+            <input type="tel" name="phoneno" placeholder="+91..." required>
+          </div>
+
+          <div class="input-group full-width">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="email@example.com" required>
+          </div>
+
+          <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Choose a username" required>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+          </div>
+
+        </div>
+
+        <button type="submit" class="register-btn">Register as Expert</button>
+      </form>
+    </div>
+
+    <footer>
+      © 2026 AI Driven Art Generation System | Expert Portal
+    </footer>
+  </div>
+</body>
+</html>

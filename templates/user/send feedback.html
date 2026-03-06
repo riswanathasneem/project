@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give Feedback - Expert Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url("http://dripfinityimmersiveart.com/cdn/shop/articles/8b2b35d9570ab305c76a7c42344c94f2.png?v=1704395133");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .feedback-card {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 30px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .header-icon {
+      font-size: 50px;
+      color: #ffcc00;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.4));
+    }
+
+    h2 {
+      color: #fff;
+      margin-bottom: 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    h2 span { color: #ffcc00; }
+
+    p.subtitle {
+      color: #aaa;
+      font-size: 15px;
+      margin-bottom: 35px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 25px;
+    }
+
+    .input-group label {
+      display: block;
+      color: #ffcc00;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* --- Star Rating Logic --- */
+    .star-rating {
+      display: flex;
+      flex-direction: row-reverse; /* Allows us to use the ~ sibling selector easily */
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .star-rating input {
+      display: none;
+    }
+
+    .star-rating label {
+      font-size: 32px;
+      color: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      margin: 0;
+    }
+
+    /* Hover effect: Gold color when hovering or when radio is checked */
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+      color: #ffcc00;
+      text-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+    }
+
+    /* --- Textarea Styling --- */
+    textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 15px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+      height: 120px;
+      resize: none;
+    }
+
+    textarea:focus {
+      border-color: #ffcc00;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+    }
+
+    /* --- Button Styling --- */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ffcc00, #f39c12);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 204, 0, 0.4);
+      background: #fff;
+    }
+
+    .back-link {
+      margin-top: 25px;
+      display: inline-block;
+      color: #666;
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="feedback-card">
+    <div class="header-icon"><i class="fa-solid fa-comment-dots"></i></div>
+    <h2>Share <span>Experience</span></h2>
+    <p class="subtitle">Your feedback helps us provide expert service.</p>
+
+    <form action="" method="POST">
+      <div class="input-group">
+        <label>Overall Rating</label>
+        <div class="star-rating">
+          <input type="radio" id="star5" name="rating" value="5" required/><label for="star5" class="fa-solid fa-star"></label>
+          <input type="radio" id="star4" name="rating" value="4"/><label for="star4" class="fa-solid fa-star"></label>
+          <input type="radio" id="star3" name="rating" value="3"/><label for="star3" class="fa-solid fa-star"></label>
+          <input type="radio" id="star2" name="rating" value="2"/><label for="star2" class="fa-solid fa-star"></label>
+          <input type="radio" id="star1" name="rating" value="1"/><label for="star1" class="fa-solid fa-star"></label>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="feedback">Detailed Comments</label>
+        <textarea id="feedback" name="feedback" placeholder="How was the auction experience?" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        Send Feedback <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+
+    <a href="javascript:history.back()" class="back-link">
+      <i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i> Back to Dashboard
+    </a>
+  </div>
+
+</body>
+</html>
